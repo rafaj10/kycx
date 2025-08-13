@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties para cores dinâmicas */
+:root {
+  --brand-primary: #180432;
+  --brand-secondary: #430468;
+  --brand-accent: #9533b5;
+  --brand-light: #f7c4ac;
+  --brand-white: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #180432 0%, #430468 50%, #9533b5 100%);
+  --brand-gradient-light: linear-gradient(135deg, #9533b5 0%, #f7c4ac 100%);
+  
+  /* Escala de cinzas */
+  --brand-gray-25: #fcfcfd;
+  --brand-gray-50: #f9fafb;
+  --brand-gray-100: #f2f4f7;
+  --brand-gray-200: #eaecf0;
+  --brand-gray-300: #d0d5dd;
+  --brand-gray-400: #98a2b3;
+  --brand-gray-500: #667085;
+  --brand-gray-600: #475467;
+  --brand-gray-700: #344054;
+  --brand-gray-800: #1d2939;
+  --brand-gray-900: #101828;
+  
+  /* Estados */
+  --brand-success-50: #ecfdf3;
+  --brand-success-500: #10b981;
+  --brand-success-600: #059669;
+  --brand-error-50: #fef2f2;
+  --brand-error-500: #ef4444;
+  --brand-error-600: #dc2626;
+  --brand-warning-50: #fffbeb;
+  --brand-warning-500: #f59e0b;
+  --brand-warning-600: #d97706;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f8fafc;
+  }
+  
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .progress-bar {
+    @apply h-1 rounded-full overflow-hidden;
+    background-color: var(--brand-gray-200);
+  }
+  
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: var(--brand-gradient);
+  }
+  
+  .btn-primary {
+    @apply w-full text-white font-semibold py-4 px-6 rounded-2xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98];
+    background-color: var(--brand-accent);
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--brand-secondary);
+  }
+  
+  .btn-secondary {
+    @apply w-full font-semibold py-4 px-6 rounded-2xl transition-all duration-200;
+    background-color: var(--brand-gray-100);
+    color: var(--brand-gray-700);
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--brand-gray-200);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-brand-gradient;
+  }
+  
+  .animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-bounce-soft {
+    animation: bounceSoft 2s ease-in-out infinite;
+  }
+}
+
+/* Keyframes for enhanced animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.03;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.06;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes bounceSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
